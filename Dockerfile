@@ -13,9 +13,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-RUN python scripts/fetch_voice.py
+RUN mkdir -p data voice-assets/whisper
 
-RUN mkdir -p data
+RUN python scripts/fetch_voice.py || true
 
 EXPOSE 8000
 
