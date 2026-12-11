@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071512"><title>کارلاین | مرکز تماس هوشمند</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/static/main.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">رفتن به میز کار</a>
+  <header class="top"><div class="top-inner">
+    <a class="brand" href="/"><img src="/static/mark.svg" alt=""><span><b>کارلاین</b><small dir="ltr">CARLINE / VOICE OPS</small></span></a>
+    <div class="top-right"><span id="engine" class="signal">در حال اتصال</span><span id="day" class="day"></span></div>
+  </div></header>
+  <main class="wrap" id="workspace">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-content"><div class="eyebrow"><span></span> میز عملیات تماس <em> / </em> HW03</div>
+        <h1 id="title">هر تماس،<br>یک <strong>ترجیح روشن.</strong></h1>
+        <p>از صدای مخاطب تا دادهٔ قابل استناد؛ گفت‌وگوی روزانه دربارهٔ ترجیح خودرو، بدون شماره‌گیری واقعی.</p>
+        <div class="hero-actions"><button id="run" class="primary">اجرای صف امروز <span aria-hidden="true">←</span></button><button id="demo" class="secondary">افزودن شماره‌های نمونه</button></div>
+      </div>
+      <div class="radar" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="scope-line"></div><svg class="wave" viewBox="0 0 300 110" fill="none"><path d="M0 55h17l8 12 11-25 12 30 11-51 11 72 13-51 10 21 12-13 8 5h13l11 23 12-71 12 94 12-74 11 49 11-35 10 14h14l8-11 10 23 10-50 11 51 9-23 8 10h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="radar-label">OUTBOUND • SIMULATION</span></div>
+    </section>
+    <div id="metrics" class="metrics" aria-label="آمار تماس"></div>
+    <nav class="nav" aria-label="بخش‌های داشبورد">
+      <button data-tab="calls" class="chosen" aria-current="page">تماس‌ها</button><button data-tab="contacts">فهرست مجاز</button><button data-tab="jobs">اجرای روزانه</button>
+      <button id="refresh" class="refresh" aria-label="تازه‌سازی">↻ <span>تازه‌سازی</span></button>
+    </nav>
+    <div id="workspace-body">
+      <section id="panel-calls" class="grid">
+        <aside class="card call-list"><div class="card-head"><div><span class="kicker">01 / CALLS</span><h2>صف و سوابق</h2></div><span id="call-count" class="tag"></span></div><div id="calls" class="history"></div></aside>
+        <article id="studio" class="card studio" aria-labelledby="studio-title">
+          <div class="card-head"><div><span class="kicker">02 / STUDIO</span><h2 id="studio-title">استودیوی شبیه‌سازی</h2></div><span id="call-gate" class="tag"></span></div>
+          <div id="call-empty" class="empty studio-empty"><img src="/static/mark.svg" alt=""><h3>یک تماس را انتخاب کنید</h3><p>شماره‌های نمونه را اضافه کنید و صف امروز را اجرا کنید؛ یا از فهرست مجاز مستقیماً یک تماس بسازید.</p></div>
+          <div id="call-body" hidden>
+            <div id="call-meta" class="call-meta"></div>
+            <div id="transcript" class="transcript" aria-label="رونوشت کامل گفت‌وگو" tabindex="0"></div>
+            <div id="composer" class="composer" hidden>
+              <div class="controls"><button id="record" class="primary"><span aria-hidden="true">●</span> ضبط نوبت صوتی</button><button id="upload" class="secondary">ارسال فایل صوتی</button><button id="end" class="quiet">پایان تماس</button><input id="file" type="file" accept="audio/*,.webm,.ogg,.wav,.m4a" hidden></div>
+              <p id="record-tip" class="hint" role="status">میکروفون نیاز به HTTPS یا localhost دارد. هر نوبت حداکثر ۲۴ ثانیه.</p>
+              <details><summary>ورودی متنی برای عیب‌یابی (بدون ASR)</summary><form id="text-form" class="text-form"><input name="text" aria-label="متن گفتهٔ مخاطب" maxlength="900" required placeholder="مثلاً: من هاچ‌بک ترجیح می‌دهم."><button class="secondary">ارسال متن</button></form></details>
+            </div>
+            <div id="outcome" class="outcome" hidden></div>
+          </div>
+        </article>
+      </section>
+      <section id="panel-contacts" class="card sheet" hidden><div class="card-head"><div><span class="kicker">03 / ELIGIBILITY</span><h2>فهرست مجاز شماره‌ها</h2></div></div><form id="contact-form" class="contact-form"><label>شماره<input dir="ltr" name="phone" placeholder="+12025550106" required maxlength="32"></label><label>برچسب<input name="label" placeholder="شمارهٔ نمونه" maxlength="60"></label><label>زبان<select name="language"><option value="fa">فارسی</option><option value="en">English</option></select></label><button class="primary">افزودن شماره</button></form><div id="contacts" class="rows"></div></section>
+      <section id="panel-jobs" class="card sheet" hidden><div class="card-head"><div><span class="kicker">04 / SCHEDULER</span><h2>ثبت اجرای روزانه</h2></div><span id="schedule" class="tag"></span></div><p class="sheet-note">هر روز تهران، حداکثر یک اجرای صف. تماس‌های قبلی همان روز دوباره ساخته نمی‌شوند.</p><div id="jobs" class="rows"></div></section>
+    </div>
+    <footer><span>تمرین ۳ · طراحی سیستم‌های هوش مصنوعی‌محور</span><span id="version" dir="ltr">CARLINE</span></footer>
+  </main>
+  <div id="notice" class="notice" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+data/*.sqlite3
+data/*.db
+voice-assets/
+.venv/
+venv/
